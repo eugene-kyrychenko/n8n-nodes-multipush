@@ -7,6 +7,7 @@ import type {
 	INodeType,
 	INodeTypeDescription,
 } from 'n8n-workflow';
+import { NodeConnectionTypes, NodeOperationError } from 'n8n-workflow';
 
 import { multiPushRequest, NETWORKS } from './api';
 
@@ -35,8 +36,8 @@ export class MultiPush implements INodeType {
 		subtitle: '={{$parameter["operation"] + ": " + $parameter["resource"]}}',
 		description: 'Schedule posts to Facebook, Instagram, X, Threads, LinkedIn and Bluesky, and answer people from your Inbox',
 		defaults: { name: 'MultiPush' },
-		inputs: ['main'],
-		outputs: ['main'],
+		inputs: [NodeConnectionTypes.Main],
+		outputs: [NodeConnectionTypes.Main],
 		usableAsTool: true,
 		credentials: [{ name: 'multiPushApi', required: true }],
 		properties: [
@@ -216,7 +217,7 @@ export class MultiPush implements INodeType {
 					out.push({ json: { error: (error as Error).message }, pairedItem: i });
 					continue;
 				}
-				throw error;
+				throw new NodeOperationError(this.getNode(), error as Error, { itemIndex: i });
 			}
 			out.push(...this.helpers.returnJsonArray(got ?? {}));
 		}

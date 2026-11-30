@@ -2,6 +2,7 @@ import type {
 	IAuthenticateGeneric,
 	ICredentialTestRequest,
 	ICredentialType,
+	Icon,
 	INodeProperties,
 } from 'n8n-workflow';
 
@@ -11,6 +12,8 @@ export class MultiPushApi implements ICredentialType {
 	displayName = 'MultiPush API';
 
 	documentationUrl = 'https://multi-push.com/api';
+
+	icon: Icon = 'file:multipush.svg';
 
 	properties: INodeProperties[] = [
 		{

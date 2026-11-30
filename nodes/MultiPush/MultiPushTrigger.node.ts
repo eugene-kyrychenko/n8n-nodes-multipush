@@ -7,6 +7,7 @@ import type {
 	IWebhookFunctions,
 	IWebhookResponseData,
 } from 'n8n-workflow';
+import { NodeConnectionTypes } from 'n8n-workflow';
 
 import { multiPushRequest } from './api';
 
@@ -30,7 +31,7 @@ export class MultiPushTrigger implements INodeType {
 		description: 'Starts the workflow when a post goes out or fails, an account needs to sign in, or a reply draft waits in the Inbox',
 		defaults: { name: 'MultiPush Trigger' },
 		inputs: [],
-		outputs: ['main'],
+		outputs: [NodeConnectionTypes.Main],
 		credentials: [{ name: 'multiPushApi', required: true }],
 		webhooks: [{ name: 'default', httpMethod: 'POST', responseMode: 'onReceived', path: 'webhook' }],
 		properties: [

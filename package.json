@@ -1,6 +1,6 @@
 {
   "name": "n8n-nodes-multipush",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "MultiPush for n8n: schedule posts to Facebook, Instagram, X, Threads, LinkedIn and Bluesky, and answer people from your Inbox.",
   "keywords": [
     "n8n-community-node-package",
@@ -13,7 +13,8 @@
   "license": "MIT",
   "homepage": "https://multi-push.com",
   "author": {
-    "name": "MultiPush"
+    "name": "MultiPush",
+    "email": "support@multi-push.com"
   },
   "repository": {
     "type": "git",
@@ -23,8 +24,8 @@
     "dist"
   ],
   "scripts": {
-    "build": "tsc && cp nodes/MultiPush/multipush.svg dist/nodes/MultiPush/",
-    "lint": "eslint credentials nodes package.json",
+    "build": "tsc && cp nodes/MultiPush/multipush.svg dist/nodes/MultiPush/ && cp credentials/multipush.svg dist/credentials/",
+    "lint": "eslint .",
     "test": "npm run build && node --test test/*.test.mjs"
   },
   "n8n": {
@@ -38,12 +39,12 @@
     ]
   },
   "devDependencies": {
+    "@n8n/eslint-plugin-community-nodes": "0.42.0",
     "@types/node": "22.20.7",
-    "@typescript-eslint/parser": "8.48.0",
-    "eslint": "8.57.1",
-    "eslint-plugin-n8n-nodes-base": "2.0.0",
+    "eslint": "9.29.0",
     "n8n-workflow": "2.49.7",
-    "typescript": "5.9.3"
+    "typescript": "5.9.3",
+    "typescript-eslint": "8.48.0"
   },
   "peerDependencies": {
     "n8n-workflow": "*"
