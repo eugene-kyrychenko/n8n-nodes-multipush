@@ -70,7 +70,7 @@ export class MultiPush implements INodeType {
 	description: INodeTypeDescription = {
 		displayName: 'MultiPush',
 		name: 'multiPush',
-		icon: 'file:multipush.svg',
+		icon: { light: 'file:multipush.svg', dark: 'file:multipush.svg' },
 		group: ['output'],
 		version: 1,
 		subtitle: '={{$parameter["operation"] + ": " + $parameter["resource"]}}',

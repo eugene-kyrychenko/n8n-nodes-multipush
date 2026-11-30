@@ -26,7 +26,7 @@ export class MultiPushTrigger implements INodeType {
 	description: INodeTypeDescription = {
 		displayName: 'MultiPush Trigger',
 		name: 'multiPushTrigger',
-		icon: 'file:multipush.svg',
+		icon: { light: 'file:multipush.svg', dark: 'file:multipush.svg' },
 		group: ['trigger'],
 		version: 1,
 		subtitle: '={{$parameter["event"]}}',

@@ -13,7 +13,7 @@ export class MultiPushApi implements ICredentialType {
 
 	documentationUrl = 'https://multi-push.com/api';
 
-	icon: Icon = 'file:multipush.svg';
+	icon: Icon = { light: 'file:multipush.svg', dark: 'file:multipush.svg' };
 
 	properties: INodeProperties[] = [
 		{
