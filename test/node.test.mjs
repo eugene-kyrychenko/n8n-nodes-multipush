@@ -58,7 +58,7 @@ test('unsubscribing a hook already gone counts as done', async () => {
   assert.deepEqual(ctx.staticData, {});
 });
 
-function signed(secret, body, ts = '1796119200') {
+function signed(secret, body, ts = String(Math.floor(Date.now() / 1000))) {
   const raw = Buffer.from(JSON.stringify(body));
   return { rawBody: raw, body, headers: {
     'x-multipush-timestamp': ts,
@@ -192,4 +192,13 @@ test('UI copy follows n8n UX rules: actions without articles, booleans start wit
       if (p.type === 'boolean') assert.match(p.description ?? '', /^Whether /, p.name);
     }
   }
+});
+
+test('a delivery older than 5 minutes gets 401, even when signed', async () => {
+  const body = { event: 'post.published', data: { id: 7 } };
+  const old = String(Math.floor(Date.now() / 1000) - 301);
+  const ctx = context({ params: { event: 'post.published' }, staticData: { secret: 'whsec_x' }, request: signed('whsec_x', body, old) });
+  const got = await new MultiPushTrigger().webhook.call(ctx);
+  assert.equal(got.workflowData, undefined);
+  assert.equal(ctx.response.code, 401);
 });

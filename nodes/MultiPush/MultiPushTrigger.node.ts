@@ -11,6 +11,8 @@ import { NodeConnectionTypes } from 'n8n-workflow';
 
 import { multiPushRequest } from './api';
 
+const FRESH_SECONDS = 300; // MultiPush stamps every try anew; an older one is a replay
+
 /** "sha256=" + HMAC-SHA256(secret, timestamp + "." + raw body), as MultiPush signs a delivery. */
 function signedBy(secret: string, timestamp: string, raw: Buffer, signature: string): boolean {
 	const want = Buffer.from(
@@ -97,7 +99,8 @@ export class MultiPushTrigger implements INodeType {
 		const secret = this.getWorkflowStaticData('node').secret as string | undefined;
 		const timestamp = req.headers['x-multipush-timestamp'] as string | undefined;
 		const signature = req.headers['x-multipush-signature'] as string | undefined;
-		if (!secret || !timestamp || !signature || !req.rawBody
+		const age = Math.abs(Date.now() / 1000 - Number(timestamp));
+		if (!secret || !timestamp || !signature || !req.rawBody || !(age <= FRESH_SECONDS)
 			|| !signedBy(secret, timestamp, req.rawBody, signature)) {
 			this.getResponseObject().status(401).send('Bad signature');
 			return { noWebhookResponse: true };
