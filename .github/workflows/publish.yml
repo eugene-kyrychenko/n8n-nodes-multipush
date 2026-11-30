@@ -1,0 +1,27 @@
+# Publishes to npm with provenance when a GitHub Release is published (n8n verifies only
+# packages with provenance). npm side: the package's Trusted Publisher is this repo and this
+# file, so no npm token is stored here.
+name: Publish
+
+on:
+  release:
+    types: [published]
+
+permissions:
+  contents: read
+  id-token: write # OIDC for npm trusted publishing and provenance
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          registry-url: https://registry.npmjs.org
+      - run: npm install -g npm@11 # trusted publishing needs npm 11.5 or later
+      - run: npm ci --ignore-scripts
+      - run: npm test
+      - run: npm run lint
+      - run: npm publish --provenance --access public

@@ -38,6 +38,11 @@ npm run lint
 
 ## Publish
 
-1. `npm login`, then `npm publish` (bump `version` first for each release).
-2. Check it with `npx @n8n/scan-community-package n8n-nodes-multipush`.
-3. Submit it for verification in the n8n Creator Portal, so it shows up on n8n Cloud.
+Releases go out from GitHub Actions with npm provenance (n8n accepts only those):
+
+1. Bump `version` in package.json and push.
+2. Create a GitHub Release with the tag `v<version>`; `.github/workflows/publish.yml` tests,
+   lints and publishes it. The package's Trusted Publisher on npmjs.com is this repository
+   and `publish.yml`.
+3. Check it: `npm_config_ignore_scripts=true npx -y @n8n/scan-community-package n8n-nodes-multipush`.
+4. Submit it for verification in the n8n Creator Portal, so it shows up on n8n Cloud.

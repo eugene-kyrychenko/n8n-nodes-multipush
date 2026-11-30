@@ -1,6 +1,6 @@
 {
   "name": "n8n-nodes-multipush",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "MultiPush for n8n: schedule posts to Facebook, Instagram, X, Threads, LinkedIn and Bluesky, and answer people from your Inbox.",
   "keywords": [
     "n8n-community-node-package",
@@ -17,7 +17,7 @@
   },
   "repository": {
     "type": "git",
-    "url": "https://github.com/eugene-kyrychenko/n8n-nodes-multipush.git"
+    "url": "git+https://github.com/eugene-kyrychenko/n8n-nodes-multipush.git"
   },
   "files": [
     "dist"
