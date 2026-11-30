@@ -11,14 +11,36 @@ an account needs to sign in again, or a reply draft waits in the Inbox.
   it is deactivated it unsubscribes. Every delivery's `X-MultiPush-Signature` is checked with
   the secret MultiPush gave at subscribe; an unsigned or wrongly signed request gets 401 and
   starts nothing.
-- **MultiPush:** Post (Create: next free slot, a time, a draft or now, with photo and video
-  links; Get), Inbox Item (Reply, with text or a saved template), Draft (Approve), Account
-  (Get Many). Usable as an AI agent tool.
+- **MultiPush** (usable as an AI agent tool):
+  - Post: Create (next free slot, a time, a draft or now, with photo and video links), Get,
+    Get Many, Update, Delete.
+  - Inbox Item: Reply (the drafted reply as it is, new text, or a saved template).
+  - Draft: Approve (it takes the next free slot).
+  - Account: Get Many.
+
+  Posts come out with the 10 most used fields; turn off 'Simplify' for all of them.
 
 ## Credentials
 
-An API key from Settings → API in MultiPush. Scopes: read, write; reply for the Inbox;
-publish_now for "Publish now".
+1. In MultiPush, open Settings → API and make a key.
+2. Give it the scopes the workflow needs: `read` (triggers, Get), `write` (create, update,
+   delete, approve), `reply` (Inbox replies), `publish_now` (only for "Publish Now").
+3. In n8n, add a "MultiPush API" credential and paste the key. n8n checks it right away.
+
+## Example workflows
+
+- **Blog post → social posts:** RSS Feed Trigger → MultiPush (Post: Create, When: Next Free
+  Slot, Text: `{{ $json.title }} {{ $json.link }}`, Accounts: your Threads and Bluesky).
+- **Spreadsheet calendar:** Google Sheets Trigger (new row) → MultiPush (Post: Create, When:
+  At a Time, Time: the row's date, Media URLs: the row's image link).
+- **Leads to Slack:** MultiPush Trigger (New Inbox Item) → Slack (post the author, their text
+  and the drafted reply) → wait for an approval → MultiPush (Inbox Item: Reply).
+- **Failed post alert:** MultiPush Trigger (Post Failed) → Gmail or Telegram with
+  `{{ $json.network }}: {{ $json.error }}`.
+- **Sign-in reminder:** MultiPush Trigger (Account Needs Sign-In) → email yourself to sign
+  the account in again in MultiPush.
+
+API reference: https://multi-push.com/api
 
 ## Install
 
